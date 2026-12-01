@@ -77,8 +77,8 @@
     "enabled": false
   },
   "ai": {
-    "enabled": false,
-    "webSearch": false,
+    "enabled": true,
+    "webSearch": true,
     "choices": true,
     "expandsReasoning": false,
     "usageMenuBar": false,
@@ -88,7 +88,7 @@
     "retentionDays": "forever",
     "opensTo": "recent",
     "newChatAfterMinutes": 5,
-    "toolRounds": 25,
+    "toolRounds": 100,
     "commands": {}
   },
   "quickActions": {
