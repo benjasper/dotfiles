@@ -54,5 +54,6 @@
     }
   },
   "advisorModel": "fable",
-  "tui": "fullscreen"
+  "tui": "default",
+  "theme": "auto"
 }
