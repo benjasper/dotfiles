@@ -172,6 +172,7 @@
         "helium-browser"
         "bruno"
         "tailscale-app"
+        "rex-app"
       ];
 
       personalOnlyCasks = [
