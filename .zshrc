@@ -93,8 +93,6 @@ if [[ -o interactive ]]; then
 	alias decrypt-secrets="gpg --quiet --batch --decrypt ~/.secrets.env.gpg > ~/.secrets.env && chmod 600 ~/.secrets.env"
 	alias config='git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
 	alias config-lazygit='lazygit --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
-	alias skills="npx skills"
-	alias skill-add="npx skills add -g -a claude-code"
 	alias git-clean-branches="git fetch -p ; git branch -r | awk '{print $1}' | egrep -v -f /dev/fd/0 <(git branch -vv | grep origin) | awk '{print $1}' | xargs git branch -D"
 
 	alias nix-darwin-build='cachix watch-exec benjasper -- darwin-rebuild build --max-jobs 4 --flake "$HOME/.config/nix"'
