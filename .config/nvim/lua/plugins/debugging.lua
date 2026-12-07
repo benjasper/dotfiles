@@ -181,8 +181,14 @@ return {
 				virt_lines = true
 			})
 
+			-- GOFLAGS sets -trimpath, which leaves breakpoints on absolute paths unmatched.
+			local no_trimpath = "-trimpath=false"
+
 			-- Setup dap-go
 			require('dap-go').setup({
+				delve = {
+					build_flags = no_trimpath,
+				},
 				dap_configurations = {
 					{
 						type = "go",
@@ -190,7 +196,15 @@ return {
 						request = "launch",
 						mode = "test",
 						program = "./${relativeFileDirname}",
-						buildFlags = require("dap-go").get_build_flags,
+						buildFlags = function()
+							return coroutine.create(function(dap_run_co)
+								vim.ui.input({ prompt = "Build Flags: " }, function(input)
+									local flags = vim.split(input or "", " ", { trimempty = true })
+									table.insert(flags, 1, no_trimpath)
+									coroutine.resume(dap_run_co, flags)
+								end)
+							end)
+						end,
 					},
 				}
 			})

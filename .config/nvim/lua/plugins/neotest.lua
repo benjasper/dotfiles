@@ -24,7 +24,7 @@ return {
 						go_list_args = { "-tags=unittest netgo" },
 						dap_go_opts = {
 							delve = {
-								build_flags = { "-tags=unittest netgo" },
+								build_flags = { "-tags=unittest netgo", "-trimpath=false" },
 							},
 						},
 					}),

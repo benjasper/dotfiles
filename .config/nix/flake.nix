@@ -196,6 +196,8 @@
         }:
         {
           environment.variables.PKG_CONFIG_PATH = "${pkgs.protobuf}/lib/pkgconfig";
+          # Path-independent builds share the build cache across worktrees.
+          environment.variables.GOFLAGS = "-trimpath";
 
           # Define primary user for the configuration
           system.primaryUser =
