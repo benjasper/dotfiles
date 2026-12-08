@@ -1,6 +1,6 @@
-ansible-core-2.21.5
+ansible-core-2.22.0
 antidote-2.3.0
-antigravity-cli-1.5.24
+antigravity-cli-1.5.25
 atlas-1.4.0
 bat-0.27.0
 biome-2.6.8
@@ -11,7 +11,7 @@ cachix-1.15.0
 clang-tools-21.1.8
 claude-code-2.1.337
 cocoapods-1.17.0
-codex-0.172.0
+codex-0.174.0
 composer-2.11.3
 croc-11.6.6
 delta-0.23.0
