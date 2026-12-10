@@ -31,6 +31,9 @@
     nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
 
     llm-agents.url = "github:numtide/llm-agents.nix";
+
+    neorex.url = "github:alexrlocke/neorex";
+    neorex.inputs.nixpkgs.follows = "nixpkgs"; # reuse your nixpkgs instead of a second copy
   };
 
   outputs =
@@ -40,6 +43,7 @@
       nixpkgs,
       nix-homebrew,
       llm-agents,
+      neorex,
     }:
     let
       commonSystemPackages = pkgs: [
@@ -156,6 +160,8 @@
           claude-code
           antigravity-cli
         ];
+
+      neorexPackages = pkgs: [ neorex.packages.${pkgs.stdenv.hostPlatform.system}.default ];
 
       commonCasks = [
         "google-chrome"
@@ -337,7 +343,10 @@
                 pkgs.lib.lists.unique (
                   builtins.sort builtins.lessThan (
                     builtins.map (p: "${p.name}") (
-                      (commonSystemPackages pkgs) ++ (darwinSystemPackages pkgs) ++ (llmAgentsPackages pkgs)
+                      (commonSystemPackages pkgs)
+                      ++ (darwinSystemPackages pkgs)
+                      ++ (llmAgentsPackages pkgs)
+                      ++ (neorexPackages pkgs)
                     )
                   )
                 )
@@ -354,7 +363,10 @@
         {
           networking.hostName = "personal";
           environment.systemPackages =
-            commonSystemPackages pkgs ++ darwinSystemPackages pkgs ++ llmAgentsPackages pkgs;
+            commonSystemPackages pkgs
+            ++ darwinSystemPackages pkgs
+            ++ llmAgentsPackages pkgs
+            ++ neorexPackages pkgs;
           homebrew = {
             enable = true;
             casks = commonCasks ++ personalOnlyCasks;
@@ -382,7 +394,10 @@
         {
           networking.hostName = "LQ21HJ29YV";
           environment.systemPackages =
-            commonSystemPackages pkgs ++ darwinSystemPackages pkgs ++ llmAgentsPackages pkgs;
+            commonSystemPackages pkgs
+            ++ darwinSystemPackages pkgs
+            ++ llmAgentsPackages pkgs
+            ++ neorexPackages pkgs;
           homebrew = {
             enable = true;
             casks = commonCasks ++ workOnlyCasks;
@@ -405,7 +420,8 @@
           };
         in
         {
-          environment.systemPackages = commonSystemPackages dotfilesPkgs ++ llmAgentsPackages dotfilesPkgs;
+          environment.systemPackages =
+            commonSystemPackages dotfilesPkgs ++ llmAgentsPackages dotfilesPkgs ++ neorexPackages dotfilesPkgs;
           # .zshrc looks for antidote under /run/current-system/sw/share.
           environment.pathsToLink = [ "/share/antidote" ];
 

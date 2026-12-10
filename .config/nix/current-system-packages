@@ -1,6 +1,6 @@
-ansible-core-2.22.0
-antidote-2.3.0
-antigravity-cli-1.5.25
+ansible-core-2.22.1
+antidote-2.4.0
+antigravity-cli-1.5.26
 atlas-1.4.0
 bat-0.27.0
 biome-2.6.8
@@ -9,9 +9,9 @@ buf-1.75.0
 bun-1.4.4
 cachix-1.15.0
 clang-tools-21.1.8
-claude-code-2.1.337
+claude-code-2.1.340
 cocoapods-1.17.0
-codex-0.174.0
+codex-0.175.0
 composer-2.11.3
 croc-11.6.6
 delta-0.23.0
@@ -21,10 +21,10 @@ eza-0.23.5
 fastfetch-2.71.0
 fd-10.5.2
 ffmpeg-6.1.6
-fx-0.0.18
+fx-0.0.19
 fzf-0.75.0
 gcc-wrapper-16.2.0
-gh-2.106.0
+gh-2.106.1
 git-2.56.1
 git-lfs-3.8.1
 gnugrep-3.12
@@ -49,12 +49,13 @@ lua-language-server-3.19.2
 mago-1.59.0
 mise-2026.11.6
 ncdu-2.13.0
-neovim-0.12.6
+neorex-0.3.1
+neovim-0.12.7
 nil-2026-07-23
 nixfmt-1.5.0
 nomad-1.11.3
 obsidian-1.15.1
-opencode-2.4.5
+opencode-2.4.6
 php-with-extensions-8.3.37
 pkg-config-0.29.2
 prettierd-0.28.0
@@ -84,4 +85,4 @@ watchman-2026.07.27.00
 wget-1.25.0
 yaml-language-server-2.0.0
 zig-0.17.1
-zoxide-0.10.0
+zoxide-0.11.0
