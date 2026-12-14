@@ -211,9 +211,9 @@
   },
   "calendar": {
     "showInLauncher": true,
-    "launcherLimit": 5,
-    "span": "todayAndTomorrow",
-    "joinWindowMinutes": 5,
+    "launcherLimit": 3,
+    "span": "today",
+    "joinWindowMinutes": 2,
     "autoJoinConfirms": true,
     "autoJoinNamedProvidersOnly": false,
     "meetingBrowser": null,
