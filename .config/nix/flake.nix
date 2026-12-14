@@ -223,8 +223,12 @@
               # Not in nixpkgs.
               "xcode-build-server"
               "cameroncooke/axe/axe"
+              "avivsinai/tap/bitbucket-cli"
             ];
-            taps = [ "cameroncooke/axe" ];
+            taps = [
+              "cameroncooke/axe"
+              "avivsinai/tap"
+            ];
             onActivation.autoUpdate = true;
             onActivation.upgrade = true;
           };
