@@ -58,3 +58,4 @@ rex.action {
 		if err ~= nil then error(err, 0) end
 	end,
 }
+require("fx") -- fx resume rule; turn it off with the rex_resume_rule setting
