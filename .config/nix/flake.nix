@@ -129,6 +129,7 @@
 
         # Tools
         pkgs.ansible
+        pkgs.acli
         pkgs.cachix
         pkgs.eza
         pkgs.eas-cli
