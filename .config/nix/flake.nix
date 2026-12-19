@@ -144,6 +144,7 @@
         pkgs.antidote
         pkgs.mise
         pkgs.watchman
+        pkgs.wrangler
       ];
 
       darwinSystemPackages = pkgs: [
