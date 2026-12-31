@@ -34,6 +34,9 @@
 
     neorex.url = "github:alexrlocke/neorex";
     neorex.inputs.nixpkgs.follows = "nixpkgs"; # reuse your nixpkgs instead of a second copy
+
+    tangled.url = "git+https://tangled.org/tangled.org/core";
+    tangled.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -44,6 +47,7 @@
       nix-homebrew,
       llm-agents,
       neorex,
+      tangled,
     }:
     let
       commonSystemPackages = pkgs: [
@@ -136,6 +140,7 @@
         pkgs.croc
         pkgs.gnupg
         pkgs.gnugrep
+        pkgs.glow
         pkgs.jinja2-cli
         pkgs.ncdu
         pkgs.ffmpeg_6
@@ -164,6 +169,8 @@
         ];
 
       neorexPackages = pkgs: [ neorex.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+
+      tangledPackages = pkgs: [ tangled.packages.${pkgs.stdenv.hostPlatform.system}.cli ];
 
       commonCasks = [
         "google-chrome"
@@ -353,6 +360,7 @@
                       ++ (darwinSystemPackages pkgs)
                       ++ (llmAgentsPackages pkgs)
                       ++ (neorexPackages pkgs)
+                      ++ (tangledPackages pkgs)
                     )
                   )
                 )
@@ -372,7 +380,8 @@
             commonSystemPackages pkgs
             ++ darwinSystemPackages pkgs
             ++ llmAgentsPackages pkgs
-            ++ neorexPackages pkgs;
+            ++ neorexPackages pkgs
+            ++ tangledPackages pkgs;
           homebrew = {
             enable = true;
             casks = commonCasks ++ personalOnlyCasks;
@@ -403,7 +412,8 @@
             commonSystemPackages pkgs
             ++ darwinSystemPackages pkgs
             ++ llmAgentsPackages pkgs
-            ++ neorexPackages pkgs;
+            ++ neorexPackages pkgs
+            ++ tangledPackages pkgs;
           homebrew = {
             enable = true;
             casks = commonCasks ++ workOnlyCasks;
@@ -427,7 +437,10 @@
         in
         {
           environment.systemPackages =
-            commonSystemPackages dotfilesPkgs ++ llmAgentsPackages dotfilesPkgs ++ neorexPackages dotfilesPkgs;
+            commonSystemPackages dotfilesPkgs
+            ++ llmAgentsPackages dotfilesPkgs
+            ++ neorexPackages dotfilesPkgs
+            ++ tangledPackages dotfilesPkgs;
           # .zshrc looks for antidote under /run/current-system/sw/share.
           environment.pathsToLink = [ "/share/antidote" ];
 
