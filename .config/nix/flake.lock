@@ -484,11 +484,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798821125,
-        "narHash": "sha256-4ZCHf5IVU8Ze/f1ESVeVXOLryrv4L9oy0/R7YUyvMXc=",
+        "lastModified": 1798822238,
+        "narHash": "sha256-KSD9lZ5EjnHieeCmdre+8ssKD062TFM2LhP9a/MzXww=",
         "ref": "refs/heads/main",
-        "rev": "2077507d8406a0694b2672832b5573e6c1effddc",
-        "revCount": 21,
+        "rev": "c693450c86e816e6b051681a639e0d1927000f7e",
+        "revCount": 22,
         "type": "git",
         "url": "ssh://benjaminjasper.com@tangled.org/did:plc:jsisthnx27maev65bp3apt26"
       },
