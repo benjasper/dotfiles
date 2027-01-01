@@ -164,12 +164,33 @@
         "type": "github"
       }
     },
+    "rexctl": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798803823,
+        "narHash": "sha256-7iKZfPP6nNuwhKcN9JQR4y5IdqIOcVocZ0xp/JHQutM=",
+        "ref": "refs/heads/main",
+        "rev": "28aad2c68a1c2bb548269dfb7e36024f71184658",
+        "revCount": 3,
+        "type": "git",
+        "url": "ssh://benjaminjasper.com@tangled.org/did:plc:jsisthnx27maev65bp3apt26"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://benjaminjasper.com@tangled.org/did:plc:jsisthnx27maev65bp3apt26"
+      }
+    },
     "root": {
       "inputs": {
         "llm-agents": "llm-agents",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": "nixpkgs_2",
+        "rexctl": "rexctl"
       }
     },
     "systems": {

@@ -31,6 +31,11 @@
     nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
 
     llm-agents.url = "github:numtide/llm-agents.nix";
+
+    rexctl = {
+      url = "git+ssh://benjaminjasper.com@tangled.org/did:plc:jsisthnx27maev65bp3apt26";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -40,6 +45,7 @@
       nixpkgs,
       nix-homebrew,
       llm-agents,
+      rexctl,
     }:
     let
       commonSystemPackages = pkgs: [
@@ -305,6 +311,8 @@
           # Installs op to /usr/local/bin, the 1Password app integration rejects it anywhere else.
           programs._1password.enable = true;
 
+          services.rexctl.enable = true;
+
           # Set Git commit hash for darwin-version.
           system.configurationRevision = self.rev or self.dirtyRev or null;
 
@@ -434,6 +442,7 @@
         modules = [
           baseConfiguration
           personalConfiguration
+          rexctl.darwinModules.default
           nix-homebrew.darwinModules.nix-homebrew
           {
             nix-homebrew = {
@@ -461,6 +470,7 @@
         modules = [
           baseConfiguration
           workConfiguration
+          rexctl.darwinModules.default
           nix-homebrew.darwinModules.nix-homebrew
           {
             nix-homebrew = {
