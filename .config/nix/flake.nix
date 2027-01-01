@@ -34,9 +34,6 @@
 
     neorex.url = "github:alexrlocke/neorex";
     neorex.inputs.nixpkgs.follows = "nixpkgs"; # reuse your nixpkgs instead of a second copy
-
-    tangled.url = "git+https://tangled.org/tangled.org/core";
-    tangled.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -47,7 +44,6 @@
       nix-homebrew,
       llm-agents,
       neorex,
-      tangled,
     }:
     let
       commonSystemPackages = pkgs: [
@@ -170,7 +166,39 @@
 
       neorexPackages = pkgs: [ neorex.packages.${pkgs.stdenv.hostPlatform.system}.default ];
 
-      tangledPackages = pkgs: [ tangled.packages.${pkgs.stdenv.hostPlatform.system}.cli ];
+      # Prebuilt release binary from tangled.org/core; compiling from source uses
+      # fat LTO and OOMs smaller hosts like personal-server.
+      tangledPackages =
+        pkgs:
+        let
+          version = "0.1.0";
+          system = pkgs.stdenv.hostPlatform.system;
+          hashes = {
+            aarch64-linux = "sha256-zEFhiSABnL8HAVoRDfVLQmrqyYG7fFgJ6gxw6NoV/9U=";
+            x86_64-linux = "sha256-lEWQ8ib2BEf4kYb+scBih+sUYIQ9rOxXU+QVCBoO23M=";
+            aarch64-darwin = "sha256-Kyvu7p5LqmKUieDBGe9DAvl3gKhrP+cq+Hf1m19Up2g=";
+          };
+        in
+        [
+          (pkgs.stdenvNoCC.mkDerivation {
+            pname = "tangled-cli";
+            inherit version;
+            src = pkgs.fetchurl {
+              url = "https://tangled.org/tangled.org/core/tags/cli-v${version}/download/tangled-v${version}-${system}.tar.gz";
+              hash = hashes.${system};
+            };
+            dontConfigure = true;
+            dontBuild = true;
+            dontFixup = true;
+            installPhase = ''
+              runHook preInstall
+              mkdir -p "$out"
+              cp -r bin share "$out/"
+              runHook postInstall
+            '';
+            meta.mainProgram = "tangled";
+          })
+        ];
 
       commonCasks = [
         "google-chrome"
