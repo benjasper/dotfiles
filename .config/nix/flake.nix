@@ -39,6 +39,9 @@
       url = "git+ssh://benjaminjasper.com@tangled.org/did:plc:jsisthnx27maev65bp3apt26";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    tangled.url = "git+https://tangled.org/tangled.org/core";
+    tangled.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -50,6 +53,7 @@
       llm-agents,
       neorex,
       rexctl,
+      tangled,
     }:
     let
       commonSystemPackages = pkgs: [
@@ -172,38 +176,24 @@
 
       neorexPackages = pkgs: [ neorex.packages.${pkgs.stdenv.hostPlatform.system}.default ];
 
-      # Prebuilt release binary from tangled.org/core; compiling from source uses
-      # fat LTO and OOMs smaller hosts like personal-server.
+      # Upstream sets fat LTO + codegen-units=1, which OOMs smaller Linux hosts.
       tangledPackages =
         pkgs:
         let
-          version = "0.1.0";
-          system = pkgs.stdenv.hostPlatform.system;
-          hashes = {
-            aarch64-linux = "sha256-zEFhiSABnL8HAVoRDfVLQmrqyYG7fFgJ6gxw6NoV/9U=";
-            x86_64-linux = "sha256-lEWQ8ib2BEf4kYb+scBih+sUYIQ9rOxXU+QVCBoO23M=";
-            aarch64-darwin = "sha256-Kyvu7p5LqmKUieDBGe9DAvl3gKhrP+cq+Hf1m19Up2g=";
-          };
+          pkg = tangled.packages.${pkgs.stdenv.hostPlatform.system}.cli;
         in
         [
-          (pkgs.stdenvNoCC.mkDerivation {
-            pname = "tangled-cli";
-            inherit version;
-            src = pkgs.fetchurl {
-              url = "https://tangled.org/tangled.org/core/tags/cli-v${version}/download/tangled-v${version}-${system}.tar.gz";
-              hash = hashes.${system};
-            };
-            dontConfigure = true;
-            dontBuild = true;
-            dontFixup = true;
-            installPhase = ''
-              runHook preInstall
-              mkdir -p "$out"
-              cp -r bin share "$out/"
-              runHook postInstall
-            '';
-            meta.mainProgram = "tangled";
-          })
+          (
+            if pkgs.stdenv.hostPlatform.isLinux then
+              pkg.overrideAttrs (old: {
+                env = (old.env or { }) // {
+                  CARGO_PROFILE_RELEASE_LTO = "false";
+                  CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
+                };
+              })
+            else
+              pkg
+          )
         ];
 
       commonCasks = [
