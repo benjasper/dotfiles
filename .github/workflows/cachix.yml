@@ -1,0 +1,38 @@
+name: Cache Nix packages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".config/nix/**"
+      - ".github/workflows/cachix.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: cachix-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-26.04-arm
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: cachix/install-nix-action@v32
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+            accept-flake-config = true
+
+      - uses: cachix/cachix-action@v18
+        with:
+          name: benjasper
+          authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
+
+      - name: Build aarch64-linux flake packages
+        run: |
+          mkdir -p /tmp/empty-flake
+          printf '{ outputs = _: { }; }\n' > /tmp/empty-flake/flake.nix
+          nix build --no-link --no-write-lock-file \
+            --override-input rexctl path:/tmp/empty-flake \
+            ./.config/nix#tangled-cli ./.config/nix#neorex

@@ -176,25 +176,7 @@
 
       neorexPackages = pkgs: [ neorex.packages.${pkgs.stdenv.hostPlatform.system}.default ];
 
-      # Upstream sets fat LTO + codegen-units=1, which OOMs smaller Linux hosts.
-      tangledPackages =
-        pkgs:
-        let
-          pkg = tangled.packages.${pkgs.stdenv.hostPlatform.system}.cli;
-        in
-        [
-          (
-            if pkgs.stdenv.hostPlatform.isLinux then
-              pkg.overrideAttrs (old: {
-                env = (old.env or { }) // {
-                  CARGO_PROFILE_RELEASE_LTO = "false";
-                  CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
-                };
-              })
-            else
-              pkg
-          )
-        ];
+      tangledPackages = pkgs: [ tangled.packages.${pkgs.stdenv.hostPlatform.system}.cli ];
 
       commonCasks = [
         "google-chrome"
@@ -548,6 +530,12 @@
           }
         ];
       };
+
+      # Expose uncached flake packages so CI can prebuild and push them to Cachix.
+      packages = nixpkgs.lib.genAttrs [ "aarch64-linux" "aarch64-darwin" ] (system: {
+        tangled-cli = tangled.packages.${system}.cli;
+        neorex = neorex.packages.${system}.default;
+      });
 
       # Expose the package set, including overlays, for convenience.
       personalDarwinPackages = self.darwinConfigurations."personal".pkgs;
